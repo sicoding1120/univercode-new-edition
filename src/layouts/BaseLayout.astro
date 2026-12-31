@@ -1,0 +1,97 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import 'aos/dist/aos.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import logoPlanet from '../assets/logo-planet-unicode.png';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `UNIVERSE CODE — ${SITE.brandTagline}`,
+  description = SITE.description,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={logoPlanet.src} />
+    <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-white text-navy-950 font-sans">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import AOS from 'aos';
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      AOS.init({
+        duration: 620,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 28,
+        disable: reduced,
+      });
+
+      window.addEventListener('pageshow', () => {
+        AOS.refreshHard();
+      });
+    </script>
+
+    <script is:inline>
+      (function () {
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!(target instanceof Element)) return;
+          var link = target.closest('[data-wa-track]');
+          if (!link) return;
+
+          try {
+            var label = link.getAttribute('data-wa-label') || 'whatsapp_cta';
+            var refCode = link.getAttribute('data-wa-ref') || null;
+            var payload = JSON.stringify({
+              event: 'wa_click',
+              sourcePage: window.location.pathname,
+              label: label,
+              refCode: refCode,
+              timestamp: new Date().toISOString()
+            });
+
+            if (navigator.sendBeacon) {
+              var blob = new Blob([payload], { type: 'application/json' });
+              if (navigator.sendBeacon('/api/analytics', blob)) return;
+            }
+            fetch('/api/analytics', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: payload,
+              keepalive: true
+            }).catch(function () {});
+          } catch (err) {
+            // Analitik gagal tidak boleh menghalangi WA terbuka
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

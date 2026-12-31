@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0A0E27;
+  --color-navy-900: #121738;
+  --color-blue-deep: #1E3A8A;
+  --color-purple-vivid: #7C3AED;
+  --color-purple-light: #A78BFA;
+  --color-lavender-50: #F4F2FF;
+  --color-slate-cool: #4A5275;
+  --font-sans: "Inter Tight", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--white);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Shared Editorial Primitives */
+.uc-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .uc-container {
+    padding-inline: 24px;
+  }
+}
+
+.uc-section-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(10, 14, 39, 0.14);
+  background-color: #FFFFFF;
+  color: #0A0E27;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.uc-section-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.uc-section-pill-dark {
+  border-color: rgba(167, 139, 250, 0.35);
+  background-color: rgba(10, 14, 39, 0.7);
+  color: #F4F2FF;
+}
+
+.uc-section-pill-dark::before {
+  background-color: var(--accent-light);
+}
+
+/* Pill buttons with circular arrow icon */
+.uc-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+  padding: 0 6px 0 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.uc-pill-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.uc-pill-purple {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+.uc-pill-purple:hover {
+  background-color: #6D28D9;
+  color: var(--white);
+}
+
+.uc-pill-purple .uc-pill-circle {
+  background-color: var(--lavender);
+  color: var(--navy-ink);
+}
+
+.uc-pill-light {
+  background-color: var(--lavender);
+  color: var(--navy-ink);
+}
+
+.uc-pill-light:hover {
+  background-color: var(--white);
+  color: var(--navy-ink);
+}
+
+.uc-pill-light .uc-pill-circle {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+.uc-pill-navy {
+  background-color: var(--navy-ink);
+  color: var(--white);
+}
+
+.uc-pill-navy:hover {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+.uc-pill-navy .uc-pill-circle {
+  background-color: var(--lavender);
+  color: var(--navy-ink);
+}
+
+.uc-pill-ghost {
+  background-color: rgba(10, 14, 39, 0.55);
+  border-color: rgba(244, 242, 255, 0.3);
+  color: var(--lavender);
+}
+
+.uc-pill-ghost:hover {
+  background-color: var(--navy-ink);
+  border-color: var(--accent-light);
+  color: var(--white);
+}
+
+.uc-pill-ghost .uc-pill-circle {
+  background-color: var(--lavender);
+  color: var(--navy-ink);
+}
+
+.uc-pill-outline-light {
+  background-color: #FFFFFF;
+  border-color: rgba(10, 14, 39, 0.16);
+  color: var(--navy-ink);
+}
+
+.uc-pill-outline-light:hover {
+  border-color: var(--navy-ink);
+  color: var(--navy-ink);
+}
+
+.uc-pill-outline-light .uc-pill-circle {
+  background-color: var(--navy-ink);
+  color: var(--white);
+}
+
+/* Circular Arrow Button (top-right of Bento cards) */
+.uc-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+a:hover .uc-card-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Shared helpers for subpages */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+.section {
+  padding-block: 56px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--navy-ink);
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--navy-ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pill-btn-accent {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.pill-btn-outline {
+  background-color: var(--white);
+  border-color: var(--border);
+  color: var(--navy-ink);
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 48px 24px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--surface);
+  color: var(--navy-ink);
+}
+
+.empty-logo-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background-color: var(--navy-ink);
+}
+
+/* Reduced motion safety for AOS */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

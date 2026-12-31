@@ -1,0 +1,31 @@
+{
+  "name": "univercode-indonesia",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Univercode Indonesia — Website Personal Branding & Demo Portal Tanpa Login (MVP)",
+  "scripts": {
+    "dev": "bunx --bun astro dev --host 0.0.0.0 --port 4321",
+    "build": "bunx --bun astro build",
+    "preview": "bunx --bun astro preview --host 0.0.0.0 --port 4321",
+    "start": "HOST=0.0.0.0 PORT=4321 bun run ./dist/server/entry.mjs",
+    "check": "bunx --bun astro check"
+  },
+  "dependencies": {
+    "@astrojs/node": "^9.0.0",
+    "@astrojs/preact": "^4.0.0",
+    "@astrojs/vercel": "^8.0.0",
+    "@iconify-json/lucide": "^1.2.170",
+    "@tailwindcss/vite": "^4.3.5",
+    "aos": "^2.3.4",
+    "astro": "^5.0.0",
+    "astro-icon": "^1.2.0",
+    "preact": "^10.25.4",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.7.2",
+    "vercel": "^69.12.0"
+  }
+}

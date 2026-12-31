@@ -1,0 +1,507 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import heroPortrait from '../assets/hero-portrait.jpg';
+import aboutPortrait from '../assets/about-portrait.jpg';
+import studioHardware from '../assets/studio-hardware.jpg';
+import logoPlanet from '../assets/logo-planet-unicode.png';
+
+const WA_BASE = 'https://wa.me/6281234567890';
+const waLink = (msg: string) => `${WA_BASE}?text=${encodeURIComponent(msg)}`;
+---
+
+<BaseLayout
+  title="UNIVERSE CODE — Creative Digital Agency"
+  description="Dark editorial creative digital agency in navy blue and purple. Brand systems, web engineering, UI/UX, client portals, and automation."
+>
+  <!-- =====================================================================
+       1. HERO SECTION — Navy-to-purple gradient, rim-lit portrait,
+          two stat cards (1 light + 1 frosted glass), floating profile card
+       ===================================================================== -->
+  <section class="relative overflow-hidden bg-white pb-16 md:pb-20">
+    <div class="uc-container pt-4 md:pt-6">
+      <div
+        class="relative overflow-hidden rounded-[24px] md:rounded-[32px] bg-gradient-to-br from-[#0A0E27] via-[#131946] to-[#4C1D95] min-h-[580px] lg:min-h-[660px] flex flex-col justify-between"
+      >
+        <!-- Rim-lit Portrait Background -->
+        <img
+          src={heroPortrait.src}
+          alt="Creative director portrait lit by blue and purple rim light"
+          class="absolute inset-0 w-full h-full object-cover object-[72%_20%] pointer-events-none select-none"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <!-- Navy-to-purple readability scrim -->
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#0A0E27]/95 via-[#0A0E27]/70 to-[#4C1D95]/30"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 bottom-0 h-44 pointer-events-none bg-gradient-to-t from-[#0A0E27]/85 to-transparent"
+        ></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 flex flex-col justify-between flex-1 p-5 md:p-8 lg:p-10 gap-8">
+          <!-- Top Pill Label -->
+          <div class="flex items-center justify-between gap-4">
+            <span class="uc-section-pill uc-section-pill-dark" data-aos="fade-down" data-aos-duration="500">
+              UNIVERSE CODE · CREATIVE AGENCY
+            </span>
+            <span
+              class="hidden sm:inline-flex items-center gap-2 text-xs font-light text-lavender-50/80"
+              data-aos="fade-down"
+              data-aos-delay="100"
+            >
+              <span class="w-2 h-2 rounded-full bg-purple-light"></span>
+              Accepting projects · 2026
+            </span>
+          </div>
+
+          <!-- Mid Row: Two-tone Giant Headline + Floating Profile Card -->
+          <div class="grid grid-cols-1 lg:grid-cols-[1.5fr_268px] gap-6 lg:gap-8 items-start lg:items-center my-auto">
+            <div class="flex flex-col items-start gap-5">
+              <h1 class="text-[clamp(2.85rem,7.2vw,5.75rem)] leading-[0.95] tracking-[-0.04em] font-medium text-white m-0">
+                <span class="block" data-aos="fade-up" data-aos-delay="60">We build</span>
+                <span class="block" data-aos="fade-up" data-aos-delay="130">
+                  <span class="text-purple-light">digital</span> systems
+                </span>
+                <span class="block" data-aos="fade-up" data-aos-delay="200">that scale</span>
+              </h1>
+
+              <p
+                class="text-sm md:text-[15px] font-light leading-relaxed text-lavender-50/80 max-w-[44ch] m-0"
+                data-aos="fade-up"
+                data-aos-delay="260"
+              >
+                Strategy, design, and engineering unified into flat, sharp products — tracked openly through a dedicated Client Portal.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-1" data-aos="fade-up" data-aos-delay="320">
+                <a
+                  href={waLink('Halo UNIVERSE CODE, saya ingin mulai proyek digital.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-wa-track="true"
+                  data-wa-label="hero_primary_wa"
+                  class="uc-pill-btn uc-pill-light"
+                >
+                  <span>Start a project</span>
+                  <span class="uc-pill-circle" aria-hidden="true">
+                    <Icon name="lucide:arrow-up-right" size={16} />
+                  </span>
+                </a>
+                <a href="/demo" class="uc-pill-btn uc-pill-ghost">
+                  <span>View demo</span>
+                  <span class="uc-pill-circle" aria-hidden="true">
+                    <Icon name="lucide:arrow-up-right" size={16} />
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Floating Profile Card (Right on desktop, below headline on mobile) -->
+            <aside
+              class="rounded-[16px] bg-navy-950/90 border border-purple-light/25 p-5 flex flex-col gap-4 w-full max-w-[320px] lg:max-w-none"
+              data-aos="fade-left"
+              data-aos-delay="220"
+              aria-label="Studio profile"
+            >
+              <div class="relative rounded-[12px] overflow-hidden bg-navy-900 border border-purple-light/15 flex items-center justify-center py-6 px-4">
+                <img
+                  src={logoPlanet.src}
+                  alt="Logo planet UNIVERSE CODE"
+                  width="106"
+                  height="76"
+                  class="block w-[106px] h-[76px]"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex flex-col gap-0.5">
+                  <span class="text-sm font-medium text-white leading-tight">Studio Lead</span>
+                  <span class="text-xs font-light text-lavender-50/70">[ISI: email resmi]</span>
+                </div>
+                <!-- Overlapping Circular Avatars -->
+                <div class="flex -space-x-2 shrink-0" aria-hidden="true">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-purple-vivid text-white text-[10px] font-semibold ring-2 ring-navy-950">UC</span>
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-blue-deep text-lavender-50 text-[10px] font-semibold ring-2 ring-navy-950">UX</span>
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-lavender-50 text-navy-950 text-[10px] font-semibold ring-2 ring-navy-950">BE</span>
+                </div>
+              </div>
+
+              <a
+                href={waLink('Halo tim UNIVERSE CODE, saya ingin bicara langsung.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-track="true"
+                data-wa-label="hero_profile_wa"
+                class="uc-pill-btn uc-pill-purple w-full"
+              >
+                <span>Get in touch</span>
+                <span class="uc-pill-circle" aria-hidden="true">
+                  <Icon name="lucide:arrow-up-right" size={16} />
+                </span>
+              </a>
+            </aside>
+          </div>
+
+          <!-- Bottom Row: Two Stat Cards (1 Solid Lavender White + 1 Frosted Glass) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <!-- Stat Card 1: Solid Lavender White #F4F2FF -->
+            <div
+              class="rounded-[16px] bg-lavender-50 text-navy-950 p-5 flex flex-col justify-between min-h-[124px]"
+              data-aos="fade-up"
+              data-aos-delay="340"
+            >
+              <span class="text-3xl md:text-4xl font-medium tracking-[-0.04em] leading-none">
+                [ISI: 00+]
+              </span>
+              <span class="text-xs font-light text-navy-950/70">
+                Projects shipped &amp; handed over cleanly
+              </span>
+            </div>
+
+            <!-- Stat Card 2: The ONLY Frosted Glass (Glassmorphism) Card in the Hero -->
+            <div
+              class="rounded-[16px] bg-white/10 backdrop-blur-md border border-lavender-50/25 text-white p-5 flex flex-col justify-between min-h-[124px]"
+              data-aos="fade-up"
+              data-aos-delay="420"
+            >
+              <span class="text-3xl md:text-4xl font-medium tracking-[-0.04em] leading-none text-purple-light">
+                100%
+              </span>
+              <span class="text-xs font-light text-lavender-50/80">
+                Transparent milestone tracking via Portal
+              </span>
+            </div>
+
+            <!-- Intentional asymmetric empty spacer on desktop -->
+            <div class="hidden lg:block"></div>
+            <div class="hidden lg:flex items-end justify-end" data-aos="fade-up" data-aos-delay="460">
+              <p class="text-xs font-light text-lavender-50/70 text-right max-w-[24ch] m-0">
+                Diagnosa · Arsitektur · Eksekusi · Garansi pasca-rilis
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       2. ABOUT SECTION — Overlapping large rounded top corners,
+          large portrait photo, intro paragraph, partner logos card,
+          photo card with stat + overlapping avatars
+       ===================================================================== -->
+  <section
+    id="about"
+    class="relative z-10 -mt-6 rounded-t-[32px] md:rounded-t-[44px] bg-white pt-14 md:pt-20 pb-20 md:pb-24"
+  >
+    <div class="uc-container">
+      <!-- Top Row: Small pill label + Two-tone giant headline -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start mb-10">
+        <div data-aos="fade-up">
+          <span class="uc-section-pill">About us</span>
+        </div>
+        <div class="lg:col-span-3">
+          <h2 class="text-[clamp(2rem,5vw,3.75rem)] leading-[0.95] tracking-[-0.04em] font-medium text-navy-950 m-0">
+            <span data-aos="fade-up" data-aos-delay="60" class="inline-block">We craft products that</span>{' '}
+            <span data-aos="fade-up" data-aos-delay="120" class="inline-block text-purple-vivid">perform</span>{' '}
+            <span data-aos="fade-up" data-aos-delay="180" class="inline-block">and stand out</span>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Asymmetric 4-Column Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+        <!-- Large Portrait Photo (2 cols x 2 rows) -->
+        <div
+          class="relative overflow-hidden rounded-[16px] md:col-span-2 lg:col-span-2 lg:row-span-2 min-h-[380px] lg:min-h-[480px] bg-navy-950"
+          data-aos="zoom-in"
+          data-aos-duration="700"
+        >
+          <img
+            src={aboutPortrait.src}
+            alt="Creative designer portrait in deep blue and purple studio lighting"
+            class="absolute inset-0 w-full h-full object-cover object-top"
+            loading="lazy"
+            decoding="async"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-950/90 to-transparent"
+          ></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+            <span class="px-3.5 py-1.5 rounded-full bg-navy-950/85 border border-purple-light/25 text-xs font-light text-lavender-50">
+              Studio Creative · Jakarta / Remote
+            </span>
+            <!-- Overlapping circular avatars -->
+            <div class="flex -space-x-2" aria-hidden="true">
+              <span class="w-8 h-8 rounded-full bg-purple-vivid ring-2 ring-navy-950 inline-flex items-center justify-center text-[10px] font-semibold text-white">UI</span>
+              <span class="w-8 h-8 rounded-full bg-blue-deep ring-2 ring-navy-950 inline-flex items-center justify-center text-[10px] font-semibold text-lavender-50">FE</span>
+              <span class="w-8 h-8 rounded-full bg-lavender-50 ring-2 ring-navy-950 inline-flex items-center justify-center text-[10px] font-semibold text-navy-950">PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intro Paragraph (text-only asymmetric cell, no heavy card fill) -->
+        <div
+          class="lg:col-span-2 rounded-[16px] p-5 md:p-7 flex flex-col justify-between gap-5"
+          data-aos="fade-up"
+          data-aos-delay="100"
+        >
+          <p class="text-lg md:text-xl font-light leading-snug text-navy-950 m-0 max-w-[44ch]">
+            We pair sharp editorial design with resilient engineering — tailored for businesses moving past manual spreadsheets and scattered chats.
+          </p>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <p class="text-xs font-light text-slate-cool m-0 max-w-[30ch]">
+              Focused on real outcomes, locked scopes, and clear accountability.
+            </p>
+            <a href="/cara-kerja" class="uc-pill-btn uc-pill-outline-light">
+              <span>Our process</span>
+              <span class="uc-pill-circle" aria-hidden="true">
+                <Icon name="lucide:arrow-up-right" size={16} />
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Partner Logos Card (Lavender White #F4F2FF) -->
+        <div
+          class="rounded-[16px] bg-lavender-50 border border-navy-950/10 text-navy-950 p-5 flex flex-col justify-between min-h-[220px]"
+          data-aos="fade-up"
+          data-aos-delay="180"
+        >
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-2xl font-medium tracking-[-0.03em] leading-none">
+              Trusted<br />partners
+            </span>
+            <span class="uc-card-arrow bg-navy-950 text-lavender-50" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-x-3 gap-y-2 pt-4 border-t border-navy-950/15 text-xs font-medium tracking-tight text-navy-950/65">
+            <span>[ISI: Partner 1]</span>
+            <span>[ISI: Partner 2]</span>
+            <span>[ISI: Partner 3]</span>
+            <span>[ISI: Partner 4]</span>
+          </div>
+        </div>
+
+        <!-- Photo Card with a Stat (Studio Hardware) -->
+        <div
+          class="relative overflow-hidden rounded-[16px] bg-blue-deep p-5 flex flex-col justify-between min-h-[220px]"
+          data-aos="fade-up"
+          data-aos-delay="260"
+        >
+          <img
+            src={studioHardware.src}
+            alt="Minimalist camera lens and glass prism in blue and purple studio lighting"
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-gradient-to-t from-navy-950/95 via-navy-950/45 to-blue-deep/30"
+          ></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-full bg-purple-vivid text-white text-[11px] font-medium">
+              Studio stack
+            </span>
+          </div>
+
+          <div class="relative z-10 flex flex-col gap-1">
+            <span class="text-3xl font-medium tracking-[-0.04em] leading-none text-white">
+              [ISI: 00+]
+            </span>
+            <span class="text-xs font-light text-lavender-50/80">
+              End-to-end builds delivered on schedule
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. SERVICES SECTION — Overlapping rounded top corners,
+          asymmetric 4-column Bento Grid with 5 alternating service cards
+          (#F4F2FF and #7C3AED, title top-left, desc bottom-left, arrow top-right)
+       ===================================================================== -->
+  <section
+    id="services"
+    class="relative z-20 -mt-8 rounded-t-[32px] md:rounded-t-[44px] bg-[#F7F6FC] border-t border-navy-950/10 pt-14 md:pt-20 pb-16 md:pb-24"
+  >
+    <div class="uc-container">
+      <!-- Top Row: Small pill left + Right-aligned two-tone headline -->
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10">
+        <div data-aos="fade-up">
+          <span class="uc-section-pill">Our services</span>
+        </div>
+        <h2 class="text-[clamp(2rem,5vw,3.75rem)] leading-[0.95] tracking-[-0.04em] font-medium text-navy-950 md:text-right m-0 max-w-[16ch] md:ml-auto">
+          <span data-aos="fade-up" data-aos-delay="60" class="inline-block text-purple-vivid">How we build</span>{' '}
+          <span data-aos="fade-up" data-aos-delay="140" class="inline-block">high-performing systems</span>
+        </h2>
+      </div>
+
+      <!-- Asymmetric 4-Column Bento Grid with EXACTLY 5 Service Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
+        <!-- Service Card 1: White/Lavender Light (1 col) -->
+        <a
+          href="/solusi"
+          class="group rounded-[16px] bg-white border border-navy-950/10 text-navy-950 p-5 min-h-[250px] flex flex-col justify-between no-underline hover:border-navy-950/35 transition-colors"
+          data-aos="fade-up"
+          data-aos-delay="0"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-2xl font-medium tracking-[-0.03em] leading-[1.02] text-navy-950 m-0">
+              UI/UX<br />Experience
+            </h3>
+            <span class="uc-card-arrow bg-navy-950 text-lavender-50" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </div>
+          <p class="text-xs font-light leading-relaxed text-navy-950/70 m-0">
+            Clean interfaces designed for speed, accessibility, and daily operational clarity.
+          </p>
+        </a>
+
+        <!-- Service Card 2: Vivid Purple #7C3AED (2 cols wide featured) -->
+        <a
+          href="/solusi"
+          class="group rounded-[16px] bg-purple-vivid text-white p-5 md:col-span-2 lg:col-span-2 min-h-[250px] flex flex-col justify-between no-underline"
+          data-aos="fade-up"
+          data-aos-delay="90"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-2xl md:text-3xl font-medium tracking-[-0.03em] leading-[1.02] text-white m-0">
+              Web &amp; System<br />Engineering
+            </h3>
+            <span class="uc-card-arrow bg-lavender-50 text-navy-950" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </div>
+          <p class="text-sm font-light leading-relaxed text-lavender-50/90 max-w-[42ch] m-0">
+            Full-stack custom applications built for centralized orders, role-based access, and long-term reliability.
+          </p>
+        </a>
+
+        <!-- Service Card 3: Light Card (1 col) -->
+        <a
+          href="/solusi"
+          class="group rounded-[16px] bg-white border border-navy-950/10 text-navy-950 p-5 min-h-[250px] flex flex-col justify-between no-underline hover:border-navy-950/35 transition-colors"
+          data-aos="fade-up"
+          data-aos-delay="180"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-2xl font-medium tracking-[-0.03em] leading-[1.02] text-navy-950 m-0">
+              Brand<br />Systems
+            </h3>
+            <span class="uc-card-arrow bg-navy-950 text-lavender-50" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </div>
+          <p class="text-xs font-light leading-relaxed text-navy-950/70 m-0">
+            Cohesive design tokens and editorial identity that keep every screen unmistakably yours.
+          </p>
+        </a>
+
+        <!-- Row 2 Cell 1: Text-only editorial cell (no card background) -->
+        <div
+          class="flex flex-col justify-end p-5 min-h-[160px] lg:min-h-[250px]"
+          data-aos="fade-up"
+          data-aos-delay="80"
+        >
+          <p class="text-sm font-light leading-relaxed text-slate-cool max-w-[24ch] m-0">
+            You do not need everything — just the right system that solves the bottleneck.
+          </p>
+        </div>
+
+        <!-- Service Card 4: Vivid Purple #7C3AED (1 col) -->
+        <a
+          href="/demo"
+          class="group rounded-[16px] bg-purple-vivid text-white p-5 min-h-[250px] flex flex-col justify-between no-underline"
+          data-aos="fade-up"
+          data-aos-delay="160"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-2xl font-medium tracking-[-0.03em] leading-[1.02] text-white m-0">
+              Client<br />Portals
+            </h3>
+            <span class="uc-card-arrow bg-lavender-50 text-navy-950" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </div>
+          <p class="text-xs font-light leading-relaxed text-lavender-50/90 m-0">
+            Invite-only dashboards for milestones, blocker ownership, and versioned approvals.
+          </p>
+        </a>
+
+        <!-- Row 2 Cell 3: Intentional empty breathing cell on desktop -->
+        <div class="hidden lg:block"></div>
+
+        <!-- Service Card 5: Light Card (1 col) -->
+        <a
+          href="/solusi"
+          class="group rounded-[16px] bg-white border border-navy-950/10 text-navy-950 p-5 min-h-[250px] flex flex-col justify-between no-underline hover:border-navy-950/35 transition-colors"
+          data-aos="fade-up"
+          data-aos-delay="240"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-2xl font-medium tracking-[-0.03em] leading-[1.02] text-navy-950 m-0">
+              Workflow<br />Automation
+            </h3>
+            <span class="uc-card-arrow bg-navy-950 text-lavender-50" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </div>
+          <p class="text-xs font-light leading-relaxed text-navy-950/70 m-0">
+            Replace repetitive manual entry with automated reporting and approval pipelines.
+          </p>
+        </a>
+      </div>
+
+      <!-- Compact Deep-Blue Editorial CTA Strip -->
+      <div
+        class="mt-10 rounded-[24px] bg-blue-deep p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        data-aos="fade-up"
+      >
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl md:text-4xl font-medium tracking-[-0.04em] leading-[0.95] text-white m-0" data-aos="fade-up" data-aos-delay="60">
+            Ready to build something <span class="text-purple-light">sharp?</span>
+          </h2>
+          <p class="text-sm font-light text-lavender-50/80 m-0 max-w-[46ch]" data-aos="fade-up" data-aos-delay="120">
+            Start a focused scoping conversation or explore our read-only Client Portal demo.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0" data-aos="fade-up" data-aos-delay="180">
+          <a
+            href={waLink('Halo UNIVERSE CODE, saya ingin konsultasi proyek baru.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-track="true"
+            data-wa-label="home_bottom_wa"
+            class="uc-pill-btn uc-pill-purple"
+          >
+            <span>Start a project</span>
+            <span class="uc-pill-circle" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </a>
+          <a href="/studi-kasus" class="uc-pill-btn uc-pill-light">
+            <span>Case studies</span>
+            <span class="uc-pill-circle" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

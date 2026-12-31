@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoPortalIsland from '../components/DemoPortalIsland.tsx';
+---
+
+<BaseLayout
+  title="Demo Portal — UNIVERSE CODE"
+  description="Simulasi Portal Klien baca saja dengan data contoh statis dalam format Bento Grid."
+>
+  <!-- Hero Header -->
+  <section class="bg-white pt-12 pb-14 md:pt-16 md:pb-16 border-b border-navy-950/10">
+    <div class="uc-container">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-end">
+        <div class="lg:col-span-3 flex flex-col items-start gap-5">
+          <span class="uc-section-pill" data-aos="fade-down" data-aos-duration="500">
+            Client portal demo
+          </span>
+          <h1 class="text-[clamp(2.6rem,6.6vw,5rem)] leading-[0.95] tracking-[-0.04em] font-medium text-navy-950 m-0">
+            <span class="block" data-aos="fade-up" data-aos-delay="60">Transparent</span>
+            <span class="block" data-aos="fade-up" data-aos-delay="130">
+              <span class="text-purple-vivid">project</span> control
+            </span>
+          </h1>
+        </div>
+        <p
+          class="text-sm font-light leading-relaxed text-slate-cool m-0 max-w-[34ch]"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          Simulasi baca saja dengan data contoh statis — tanpa login dan tanpa koneksi database.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Portal Section -->
+  <section class="bg-[#F7F6FC] py-12 md:py-16">
+    <div class="uc-container" data-aos="fade-up" data-aos-delay="80">
+      <DemoPortalIsland client:load />
+    </div>
+  </section>
+</BaseLayout>

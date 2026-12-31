@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import logoPlanet from '../assets/logo-planet-unicode.png';
+---
+
+<BaseLayout
+  title="Masuk Portal — Univercode Indonesia"
+  description="Akses Portal Klien bersifat invite-only."
+>
+  <section class="section">
+    <div class="container">
+      <div class="empty-state masuk-panel" data-aos="zoom-in" data-aos-duration="550">
+        <div class="empty-logo-frame">
+          <img
+            src={logoPlanet.src}
+            alt="Logo planet UNICODE"
+            width="106"
+            height="76"
+            decoding="async"
+          />
+        </div>
+        <span class="badge">Invite-only</span>
+        <h1>Portal klien<span class="dot-accent">.</span></h1>
+        <p>Akun diaktifkan melalui tautan undangan admin.</p>
+        <div class="masuk-actions">
+          <a href="/demo" class="uc-pill-btn uc-pill-purple">Demo Portal</a>
+          <WhatsAppButton label="Minta Tautan" trackLabel="masuk_wa" variant="outline" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .masuk-panel {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .masuk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+</style>

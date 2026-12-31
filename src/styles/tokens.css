@@ -1,0 +1,51 @@
+/* ==========================================================================
+   UNIVERSE CODE — Light White Bento Grid Theme (Navy & Purple Accents)
+   NO brown, NO orange.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Light White Theme with Navy & Purple Accents */
+  --bg: #FFFFFF;           /* Crisp white page background */
+  --surface: #F4F2FF;      /* Soft lavender white surface */
+  --accent: #7C3AED;       /* Vivid purple */
+  --accent-deep: #1E3A8A;  /* Deep blue secondary accent */
+  --accent-light: #A78BFA; /* Light purple highlight on dark cards */
+  --lavender: #F4F2FF;     /* Soft lavender white cards */
+  --navy-ink: #0A0E27;     /* Dark navy text */
+  --text: #0A0E27;         /* Primary text on white background */
+  --muted: #4A5275;        /* Cool slate-navy muted text on white */
+  --white: #FFFFFF;
+
+  /* Hairlines & Status (navy/blue/purple safe, no brown/orange) */
+  --border: rgba(10, 14, 39, 0.12);
+  --border-strong: rgba(124, 58, 237, 0.45);
+  --success: #047857;
+  --success-bg: #D1FAE5;
+  --warning: #6D28D9;
+  --warning-bg: #EDE9FE;
+  --error: #BE123C;
+  --error-bg: #FFE4E6;
+
+  /* Typography */
+  --font-sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Compatibility aliases for subpages */
+  --ink: var(--text);
+  --ink-soft: var(--muted);
+  --ink-muted: #646D94;
+  --accent-soft: #EDE9FE;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+}

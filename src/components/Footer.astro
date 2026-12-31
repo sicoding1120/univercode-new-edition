@@ -1,0 +1,46 @@
+---
+import { Icon } from 'astro-icon/components';
+import logoTulisan from '../assets/logo-tulisan.png';
+---
+
+<footer class="bg-white border-t border-navy-950/10 py-12">
+  <div class="uc-container flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div class="flex flex-col items-start gap-2.5" data-aos="fade-up">
+      <a href="/" class="inline-flex items-center px-3.5 py-2 rounded-full bg-navy-950" aria-label="UNIVERSE CODE Home">
+        <img
+          src={logoTulisan.src}
+          alt="UNIVERSE CODE"
+          width="86"
+          height="17"
+          class="block w-[86px] h-[17px]"
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <p class="text-xs font-light text-slate-cool m-0">
+        Creative digital agency &amp; transparent client portal systems.
+      </p>
+    </div>
+
+    <nav class="flex flex-wrap items-center gap-6 text-sm text-navy-950/75" aria-label="Footer" data-aos="fade-up" data-aos-delay="80">
+      <a href="/solusi" class="hover:text-purple-vivid transition-colors no-underline">Solusi</a>
+      <a href="/studi-kasus" class="hover:text-purple-vivid transition-colors no-underline">Karya</a>
+      <a href="/cara-kerja" class="hover:text-purple-vivid transition-colors no-underline">Alur</a>
+      <a href="/demo" class="hover:text-purple-vivid transition-colors no-underline">Demo</a>
+      <a href="/masuk" class="hover:text-purple-vivid transition-colors no-underline">Masuk</a>
+    </nav>
+
+    <div class="flex items-center gap-4" data-aos="fade-up" data-aos-delay="140">
+      <span class="text-xs font-light text-slate-cool">© 2026 UNIVERSE CODE</span>
+      <a
+        href="https://wa.me/6281234567890"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-lavender-50 border border-navy-950/12 text-navy-950 hover:bg-purple-vivid hover:border-purple-vivid hover:text-white transition-colors"
+      >
+        <Icon name="lucide:arrow-up-right" size={16} />
+      </a>
+    </div>
+  </div>
+</footer>

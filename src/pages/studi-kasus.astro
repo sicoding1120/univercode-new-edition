@@ -1,0 +1,192 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CASE_STUDIES } from '../data/site';
+
+const WA_BASE = 'https://wa.me/6281234567890';
+const waLink = (msg: string) => `${WA_BASE}?text=${encodeURIComponent(msg)}`;
+
+const CASE_ICONS = [
+  'lucide:package-check',
+  'lucide:clipboard-check',
+  'lucide:wrench',
+] as const;
+
+const cardThemes = [
+  {
+    left: 'bg-white border border-navy-950/10 text-navy-950',
+    leftMuted: 'text-navy-950/70',
+    leftBadge: 'bg-navy-950 text-lavender-50',
+    leftArrow: 'bg-navy-950 text-lavender-50',
+    right: 'bg-purple-vivid text-white',
+    rightMuted: 'text-lavender-50/90',
+    rightTag: 'bg-navy-950/35 text-lavender-50',
+  },
+  {
+    left: 'bg-navy-950 text-white',
+    leftMuted: 'text-lavender-50/75',
+    leftBadge: 'bg-blue-deep text-lavender-50',
+    leftArrow: 'bg-lavender-50 text-navy-950',
+    right: 'bg-white border border-navy-950/10 text-navy-950',
+    rightMuted: 'text-navy-950/75',
+    rightTag: 'bg-lavender-50 text-navy-950',
+  },
+  {
+    left: 'bg-purple-vivid text-white',
+    leftMuted: 'text-lavender-50/90',
+    leftBadge: 'bg-navy-950 text-lavender-50',
+    leftArrow: 'bg-lavender-50 text-navy-950',
+    right: 'bg-blue-deep text-white',
+    rightMuted: 'text-lavender-50/85',
+    rightTag: 'bg-navy-950/35 text-lavender-50',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Karya — UNIVERSE CODE"
+  description="Studi kasus yang diizinkan klien: masalah awal, arsitektur solusi, dan hasil terukur."
+>
+  <!-- Hero Header -->
+  <section class="bg-white pt-12 pb-14 md:pt-16 md:pb-16 border-b border-navy-950/10">
+    <div class="uc-container">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-end">
+        <div class="lg:col-span-3 flex flex-col items-start gap-5">
+          <span class="uc-section-pill" data-aos="fade-down" data-aos-duration="500">
+            Selected work
+          </span>
+          <h1 class="text-[clamp(2.6rem,6.6vw,5rem)] leading-[0.95] tracking-[-0.04em] font-medium text-navy-950 m-0">
+            <span class="block" data-aos="fade-up" data-aos-delay="60">Measured</span>
+            <span class="block" data-aos="fade-up" data-aos-delay="130">
+              <span class="text-purple-vivid">outcomes</span> &amp; builds
+            </span>
+          </h1>
+        </div>
+        <p
+          class="text-sm font-light leading-relaxed text-slate-cool m-0 max-w-[34ch]"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          Proyek yang telah diizinkan klien: masalah awal, arsitektur solusi, dan dampak terukur.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Case Studies -->
+  <section class="bg-[#F7F6FC] py-12 md:py-16">
+    <div class="uc-container flex flex-col gap-2">
+      {
+        CASE_STUDIES.map((cs, idx) => {
+          const t = cardThemes[idx % cardThemes.length];
+          return (
+            <div id={cs.slug} class="grid grid-cols-1 lg:grid-cols-4 gap-2 scroll-mt-24">
+              <!-- Problem & Architecture Card (2 cols) -->
+              <article
+                class={`lg:col-span-2 rounded-[16px] p-5 md:p-6 flex flex-col justify-between gap-6 min-h-[280px] ${t.left}`}
+                data-aos="fade-up"
+                data-aos-delay="0"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium ${t.leftBadge}`}>
+                      <Icon name={CASE_ICONS[idx] ?? 'lucide:folder-check'} size={13} aria-hidden="true" />
+                      <span>{cs.sector}</span>
+                    </span>
+                    <span class={`text-xs font-light tabular ${t.leftMuted}`}>{cs.duration}</span>
+                  </div>
+                  <span class={`uc-card-arrow ${t.leftArrow}`} aria-hidden="true">
+                    <Icon name="lucide:arrow-up-right" size={16} />
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <h2 class="text-2xl md:text-3xl font-medium tracking-[-0.03em] leading-[1.02] m-0">
+                    {cs.title}
+                  </h2>
+                  <p class={`text-xs font-light m-0 ${t.leftMuted}`}>
+                    {cs.clientLabel}
+                  </p>
+                  <p class={`text-xs md:text-sm font-light leading-relaxed m-0 ${t.leftMuted}`}>
+                    {cs.initialProblem}
+                  </p>
+                </div>
+              </article>
+
+              <!-- Outcomes & Stack Bento Card (2 cols) -->
+              <div
+                class={`lg:col-span-2 rounded-[16px] p-5 md:p-6 flex flex-col justify-between gap-5 min-h-[280px] ${t.right}`}
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium uppercase tracking-wide opacity-80">
+                    Hasil terukur
+                  </span>
+                  <span class={`px-2.5 py-1 rounded-full text-[11px] font-medium ${t.rightTag}`}>
+                    {cs.permissionBadge}
+                  </span>
+                </div>
+
+                <ul class="list-none p-0 m-0 flex flex-col gap-2.5 text-sm font-light">
+                  {cs.measuredResults.map((res) => (
+                    <li class="flex items-start gap-2.5">
+                      <Icon name="lucide:check-circle-2" size={16} class="shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{res}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-current/15">
+                  <div class="flex flex-wrap gap-1.5">
+                    {cs.stackHighlights.map((tag) => (
+                      <span class={`px-3 py-1 rounded-full text-[11px] font-medium ${t.rightTag}`}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })
+      }
+
+      <!-- Bottom CTA Strip -->
+      <div
+        class="mt-8 rounded-[24px] bg-blue-deep border border-purple-light/20 p-6 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        data-aos="fade-up"
+      >
+        <div class="flex flex-col gap-2">
+          <h2 class="text-2xl md:text-4xl font-medium tracking-[-0.04em] leading-[0.95] text-white m-0" data-aos="fade-up" data-aos-delay="60">
+            Have a similar <span class="text-purple-light">challenge?</span>
+          </h2>
+          <p class="text-sm font-light text-lavender-50/80 m-0" data-aos="fade-up" data-aos-delay="120">
+            Bahas ruang lingkup proyek serupa atau buka simulasi Portal Klien.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0" data-aos="fade-up" data-aos-delay="180">
+          <a
+            href={waLink('Halo UNIVERSE CODE, saya ingin mendiskusikan studi kasus serupa.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-track="true"
+            data-wa-label="studi_kasus_wa"
+            class="uc-pill-btn uc-pill-purple"
+          >
+            <span>Start a project</span>
+            <span class="uc-pill-circle" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </a>
+          <a href="/demo" class="uc-pill-btn uc-pill-light">
+            <span>View demo</span>
+            <span class="uc-pill-circle" aria-hidden="true">
+              <Icon name="lucide:arrow-up-right" size={16} />
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

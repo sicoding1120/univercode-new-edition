@@ -1,0 +1,45 @@
+---
+import { Icon } from 'astro-icon/components';
+import { buildWhatsAppUrl } from '../utils/whatsapp';
+
+interface Props {
+  label?: string;
+  message?: string;
+  trackLabel?: string;
+  refCode?: string;
+  variant?: 'accent' | 'dark' | 'outline';
+  size?: 'md' | 'sm';
+}
+
+const {
+  label = 'Mulai',
+  message,
+  trackLabel = 'wa_button',
+  refCode,
+  variant = 'accent',
+  size = 'md',
+} = Astro.props;
+
+const href = buildWhatsAppUrl(message);
+const variantClass =
+  variant === 'dark'
+    ? 'uc-pill-navy'
+    : variant === 'outline'
+    ? 'uc-pill-outline-light'
+    : 'uc-pill-purple';
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-wa-track="true"
+  data-wa-label={trackLabel}
+  data-wa-ref={refCode}
+  class:list={['uc-pill-btn', variantClass, size === 'sm' ? 'h-9 text-xs' : '']}
+>
+  <span>{label}</span>
+  <span class="uc-pill-circle" aria-hidden="true">
+    <Icon name="lucide:arrow-up-right" size={15} />
+  </span>
+</a>

@@ -1,0 +1,199 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRICING_TIERS } from '../data/site';
+
+const WA_BASE = 'https://wa.me/6281234567890';
+const waLink = (msg: string) => `${WA_BASE}?text=${encodeURIComponent(msg)}`;
+
+const STEPS = [
+  {
+    num: '01',
+    icon: 'lucide:search',
+    label: 'Diagnosa',
+    desc: 'Petakan akar masalah & batasan lingkup.',
+    cls: 'bg-white border border-navy-950/10 text-navy-950',
+    muted: 'text-navy-950/70',
+    iconCls: 'bg-navy-950 text-lavender-50',
+  },
+  {
+    num: '02',
+    icon: 'lucide:compass',
+    label: 'Lingkup',
+    desc: 'Kunci fitur, revisi, & biaya terpisah.',
+    cls: 'bg-purple-vivid text-white',
+    muted: 'text-lavender-50/85',
+    iconCls: 'bg-lavender-50 text-navy-950',
+  },
+  {
+    num: '03',
+    icon: 'lucide:code-2',
+    label: 'Eksekusi',
+    desc: 'Pantau milestone di Portal Klien.',
+    cls: 'bg-blue-deep text-white',
+    muted: 'text-lavender-50/85',
+    iconCls: 'bg-lavender-50 text-navy-950',
+  },
+  {
+    num: '04',
+    icon: 'lucide:rocket',
+    label: 'Rilis',
+    desc: 'Pelatihan tim, garansi bug, & SLA.',
+    cls: 'bg-navy-950 text-white',
+    muted: 'text-lavender-50/75',
+    iconCls: 'bg-purple-vivid text-white',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Alur & Harga — UNIVERSE CODE"
+  description="Alur kerja transparan dan panduan investasi jelas."
+>
+  <!-- Hero Header -->
+  <section class="bg-white pt-12 pb-14 md:pt-16 md:pb-16 border-b border-navy-950/10">
+    <div class="uc-container">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-end">
+        <div class="lg:col-span-3 flex flex-col items-start gap-5">
+          <span class="uc-section-pill" data-aos="fade-down" data-aos-duration="500">
+            Process &amp; pricing
+          </span>
+          <h1 class="text-[clamp(2.6rem,6.6vw,5rem)] leading-[0.95] tracking-[-0.04em] font-medium text-navy-950 m-0">
+            <span class="block" data-aos="fade-up" data-aos-delay="60">Transparent</span>
+            <span class="block" data-aos="fade-up" data-aos-delay="130">
+              from <span class="text-purple-vivid">day one</span>
+            </span>
+          </h1>
+        </div>
+        <p
+          class="text-sm font-light leading-relaxed text-slate-cool m-0 max-w-[34ch]"
+          data-aos="fade-up"
+          data-aos-delay="200"
+        >
+          Alur kerja tanpa kotak hitam dengan biaya jasa terpisah dari infrastruktur pihak ketiga.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid: 4 Steps + 3 Asymmetric Pricing Cards -->
+  <section class="bg-[#F7F6FC] py-12 md:py-16">
+    <div class="uc-container flex flex-col gap-2">
+      <!-- 4 Workflow Step Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        {
+          STEPS.map((s, idx) => (
+            <div
+              class={`rounded-[16px] p-5 min-h-[190px] flex flex-col justify-between gap-5 ${s.cls}`}
+              data-aos="fade-up"
+              data-aos-delay={String(idx * 70)}
+            >
+              <div class="flex items-start justify-between gap-2">
+                <span class={`inline-flex items-center justify-center w-10 h-10 rounded-[12px] ${s.iconCls}`} aria-hidden="true">
+                  <Icon name={s.icon} size={18} />
+                </span>
+                <span class={`text-xs font-medium tabular ${s.muted}`}>{s.num}</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h2 class="text-2xl font-medium tracking-[-0.03em] leading-none m-0">
+                  {s.label}
+                </h2>
+                <p class={`text-xs font-light m-0 ${s.muted}`}>{s.desc}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Asymmetric 4-Column Pricing Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 mt-2">
+        {
+          PRICING_TIERS.map((tier, idx) => {
+            const isFeatured = Boolean(tier.recommended);
+            const spanCls = isFeatured ? 'md:col-span-2 lg:col-span-2 bg-purple-vivid text-white' : 'bg-white border border-navy-950/10 text-navy-950';
+            const mutedCls = isFeatured ? 'text-lavender-50/85' : 'text-navy-950/70';
+            const checkCls = isFeatured ? 'text-lavender-50' : 'text-purple-vivid';
+            const btnCls = isFeatured ? 'uc-pill-light' : 'uc-pill-purple';
+            const arrowCls = isFeatured ? 'bg-lavender-50 text-navy-950' : 'bg-navy-950 text-lavender-50';
+
+            return (
+              <article
+                class={`rounded-[16px] p-5 md:p-6 flex flex-col justify-between gap-6 min-h-[380px] ${spanCls}`}
+                data-aos="fade-up"
+                data-aos-delay={String(idx * 90)}
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class={`text-xs font-medium tabular ${mutedCls}`}>{tier.timeline}</span>
+                    {isFeatured && (
+                      <span class="px-2.5 py-0.5 rounded-full bg-lavender-50 text-navy-950 text-[11px] font-medium">
+                        Popular
+                      </span>
+                    )}
+                  </div>
+                  <a
+                    href={waLink(`Halo UNIVERSE CODE, saya tertarik dengan ${tier.name} (${tier.priceLabel}).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Pilih ${tier.name}`}
+                    class={`uc-card-arrow ${arrowCls}`}
+                  >
+                    <Icon name="lucide:arrow-up-right" size={16} />
+                  </a>
+                </div>
+
+                <div class="flex flex-col gap-3 flex-1">
+                  <h2 class="text-2xl md:text-3xl font-medium tracking-[-0.03em] leading-[1.02] m-0">
+                    {tier.name}
+                  </h2>
+                  <div class="text-2xl md:text-3xl font-medium tracking-[-0.03em] tabular">
+                    {tier.priceLabel}
+                  </div>
+                  <span class={`text-xs font-light ${mutedCls}`}>{tier.revisions}</span>
+
+                  <ul class="list-none p-0 m-0 pt-4 mt-1 border-t border-current/15 flex flex-col gap-2 text-xs font-light">
+                    {tier.included.map((item) => (
+                      <li class="flex items-start gap-2">
+                        <Icon name="lucide:check" size={14} class={`shrink-0 mt-0.5 ${checkCls}`} aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <a
+                    href={waLink(`Halo UNIVERSE CODE, saya tertarik dengan ${tier.name} (${tier.priceLabel}).`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-wa-track="true"
+                    data-wa-label={`pricing_${tier.name}`}
+                    class={`uc-pill-btn ${btnCls}`}
+                  >
+                    <span>Pilih paket</span>
+                    <span class="uc-pill-circle" aria-hidden="true">
+                      <Icon name="lucide:arrow-up-right" size={16} />
+                    </span>
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <!-- Compact Scope Transparency Bar -->
+      <div
+        class="mt-2 rounded-[16px] bg-white border border-navy-950/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        data-aos="fade-up"
+      >
+        <p class="text-xs font-light text-slate-cool m-0 max-w-[66ch]">
+          Biaya jasa pengembangan dipisahkan tegas dari domain, cloud server, atau lisensi API pihak ketiga. Perubahan fitur di luar Scope of Work dicatat transparan melalui Change Request.
+        </p>
+        <a href="/demo" class="text-xs font-medium text-purple-vivid whitespace-nowrap hover:text-navy-950 transition-colors">
+          Lihat Portal Demo →
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
